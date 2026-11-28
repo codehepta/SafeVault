@@ -1,8 +1,0 @@
-{
-  "name": "net10-diag",
-  "version": "1.0.0",
-  "description": "Diagnostics on .NET 10: performance analysis, traces, dumps, BenchmarkDotNet, OpenTelemetry, decompiling with ILSpy.",
-  "skills": [
-    "./skills/"
-  ]
-}

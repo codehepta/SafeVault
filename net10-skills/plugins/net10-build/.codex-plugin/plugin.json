@@ -1,8 +1,0 @@
-{
-  "name": "net10-build",
-  "version": "1.0.0",
-  "description": "MSBuild and NuGet on .NET 10: build failures, Directory.Build organization, Central Package Management, container publishing.",
-  "skills": [
-    "./skills/"
-  ]
-}

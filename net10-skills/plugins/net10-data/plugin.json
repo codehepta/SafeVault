@@ -1,8 +1,0 @@
-{
-  "name": "net10-data",
-  "version": "1.0.0",
-  "description": "EF Core 10: LeftJoin/RightJoin, ExecuteUpdate, named query filters, complex types/JSON, query optimization, EF patterns.",
-  "skills": [
-    "./skills/"
-  ]
-}

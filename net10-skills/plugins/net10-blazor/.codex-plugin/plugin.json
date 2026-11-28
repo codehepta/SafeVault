@@ -1,8 +1,0 @@
-{
-  "name": "net10-blazor",
-  "version": "1.0.0",
-  "description": "Opt-in: Blazor on .NET 10 (components, forms, auth, prerendering, JS interop) from Microsoft's dotnet-blazor plugin.",
-  "skills": [
-    "./skills/"
-  ]
-}
