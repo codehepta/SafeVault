@@ -1,0 +1,8 @@
+{
+  "name": "net10-web",
+  "version": "1.0.0",
+  "description": "ASP.NET Core 10: Minimal APIs, validation, OpenAPI 3.1 / Microsoft.OpenApi 2.x, SSE, auth, Web API patterns, Aspire.",
+  "skills": [
+    "./skills/"
+  ]
+}

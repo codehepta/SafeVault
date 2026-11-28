@@ -1,0 +1,15 @@
+{
+  "name": "net10-core",
+  "version": "1.0.0",
+  "description": ".NET 10 core: version guardrails, C# 14, SDK/CLI, file-based apps, refactoring, breaking changes, Microsoft Learn lookups. Ships the C# language server (LSP) and the Microsoft Learn MCP server.",
+  "skills": [
+    "./skills/"
+  ],
+  "lspServers": "./lsp.json",
+  "mcpServers": {
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    }
+  }
+}

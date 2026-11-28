@@ -1,0 +1,8 @@
+{
+  "name": "net10-testing",
+  "version": "1.0.0",
+  "description": "Testing on .NET 10: running and filtering tests (VSTest/MTP), writing tests, coverage, testability, anti-patterns, Testcontainers, snapshots.",
+  "skills": [
+    "./skills/"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "net10-ai",
+  "version": "1.0.0",
+  "description": "AI in .NET 10 apps: technology selection (Microsoft.Extensions.AI, Agent Framework, ML.NET, ONNX) and building MCP servers in C#.",
+  "skills": [
+    "./skills/"
+  ]
+}

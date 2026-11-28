@@ -1,0 +1,21 @@
+{
+  "extraKnownMarketplaces": {
+    "net10-skills": {
+      "source": {
+        "source": "github",
+        "repo": "codehepta/SafeVault",
+        "path": "net10-skills/.claude-plugin/marketplace.json",
+        "sparsePaths": ["net10-skills"]
+      }
+    }
+  },
+  "enabledPlugins": {
+    "net10-core@net10-skills": true,
+    "net10-web@net10-skills": true,
+    "net10-data@net10-skills": true,
+    "net10-testing@net10-skills": true,
+    "net10-build@net10-skills": true,
+    "net10-diag@net10-skills": true,
+    "net10-upgrade@net10-skills": true
+  }
+}

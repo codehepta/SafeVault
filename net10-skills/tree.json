@@ -1,0 +1,1143 @@
+{
+  "name": "net10-skills",
+  "version": "1.0.0",
+  "target": {
+    "tfm": "net10.0",
+    "sdk": "10.0.1xx",
+    "csharp": "14.0"
+  },
+  "marketplace": {
+    "name": "net10-skills",
+    "displayName": "net10 skill tree",
+    "owner": "codehepta",
+    "description": ".NET 10 (LTS) skill tree: own compiled .NET 10 knowledge skills plus curated, pinned skills from Microsoft dotnet/skills and the community."
+  },
+  "sources": {
+    "microsoft": {
+      "repo": "https://github.com/dotnet/skills",
+      "commit": "a273ceb823340c260b796ef49113b399430472a9",
+      "license": "MIT",
+      "copyright": "Copyright (c) .NET Foundation and Contributors",
+      "scan": [
+        "plugins/*/skills/*"
+      ]
+    },
+    "aaronontheweb": {
+      "repo": "https://github.com/Aaronontheweb/dotnet-skills",
+      "commit": "02ff3c2aa206c7ad1ba1dd10e39da6b560e3e0de",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2025 Aaron Stannard"
+    },
+    "managedcode": {
+      "repo": "https://github.com/managedcode/dotnet-skills",
+      "commit": "6c69830ec1b82bc69b1b3ffe576dc9214f51aa15",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Managed Code"
+    },
+    "microsoft-skills": {
+      "repo": "https://github.com/microsoft/skills",
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "license": "MIT",
+      "copyright": "Copyright (c) Microsoft Corporation"
+    },
+    "awesome-copilot": {
+      "repo": "https://github.com/github/awesome-copilot",
+      "commit": "93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf",
+      "license": "MIT",
+      "copyright": "Copyright GitHub, Inc."
+    }
+  },
+  "domains": {
+    "core": {
+      "plugin": "net10-core",
+      "description": ".NET 10 core: version guardrails, C# 14, SDK/CLI, file-based apps, refactoring, breaking changes, Microsoft Learn lookups. Ships the C# language server (LSP) and the Microsoft Learn MCP server.",
+      "skills": [
+        {
+          "name": "net10-guardrails",
+          "origin": "local"
+        },
+        {
+          "name": "csharp-14",
+          "origin": "local"
+        },
+        {
+          "name": "csharp-refactoring",
+          "origin": "microsoft",
+          "path": "plugins/dotnet/skills/csharp-refactoring",
+          "why": "Behavior-preserving C# refactors/modernization; hands public-surface changes to dotnet-breaking-changes; uses the C# LSP when present."
+        },
+        {
+          "name": "dotnet-breaking-changes",
+          "origin": "microsoft",
+          "path": "plugins/dotnet/skills/dotnet-breaking-changes",
+          "why": "Required co-skill of csharp-refactoring for anything crossing an assembly/InternalsVisibleTo boundary (shared libs inside the solution)."
+        },
+        {
+          "name": "setup-local-sdk",
+          "origin": "microsoft",
+          "path": "plugins/dotnet/skills/setup-local-sdk",
+          "why": "Repo-local SDK installs/global.json pinning; needed for trying .NET 11 previews without touching machine SDKs."
+        },
+        {
+          "name": "csharp-scripts",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-advanced/skills/csharp-scripts",
+          "why": ".NET 10 file-based apps (dotnet run app.cs) for quick C#/API experiments; #:include needs SDK 10.0.300+."
+        },
+        {
+          "name": "microsoft-extensions",
+          "origin": "managedcode",
+          "path": "catalog/Libraries/Microsoft-Extensions/skills/microsoft-extensions",
+          "why": "GAP: DI lifetimes, configuration/options validation (ValidateOnStart), logging source-gen, IHttpClientFactory + Microsoft.Extensions.Http.Resilience, hosted services. Chosen over Aaron microsoft-extensions-configuration + dependency-injection-patterns (two skills, Akka-flavoured)."
+        },
+        {
+          "name": "serialization",
+          "origin": "aaronontheweb",
+          "path": "skills/serialization",
+          "why": "GAP: System.Text.Json source generation, ConfigureHttpJsonOptions resolver chain, polymorphism, Newtonsoft->STJ migration, wire-compat rules. Read the version notes: Protobuf/MessagePack bias."
+        },
+        {
+          "name": "csharp-concurrency-patterns",
+          "origin": "aaronontheweb",
+          "path": "skills/csharp-concurrency-patterns",
+          "why": "GAP: decision ladder async/await -> Parallel.ForEachAsync -> Channels, lock/shared-state anti-patterns. Microsoft only covers async perf anti-patterns (analyzing-dotnet-performance)."
+        },
+        {
+          "name": "microsoft-docs",
+          "origin": "microsoft-skills",
+          "path": ".github/skills/microsoft-docs",
+          "why": "GAP: live Microsoft Learn lookup so agents check .NET 10 / ASP.NET Core 10 / EF Core 10 docs instead of stale training data. Needs Learn MCP or npx @microsoft/learn-cli."
+        },
+        {
+          "name": "microsoft-code-reference",
+          "origin": "awesome-copilot",
+          "path": "skills/microsoft-code-reference",
+          "why": "GAP: API/signature verification and official code samples (microsoft_code_sample_search); complements microsoft-docs (concepts). Same Learn MCP."
+        }
+      ],
+      "lsp": {
+        "claude": {
+          "csharp": {
+            "command": "dotnet",
+            "args": [
+              "dnx",
+              "roslyn-language-server",
+              "--yes",
+              "--prerelease",
+              "--",
+              "--stdio",
+              "--daemon-mode",
+              "--autoLoadProjects"
+            ],
+            "extensionToLanguage": {
+              ".cs": "csharp",
+              ".razor": "aspnetcorerazor",
+              ".cshtml": "aspnetcorerazor"
+            }
+          }
+        },
+        "copilot": {
+          "lspServers": {
+            "csharp": {
+              "command": "dnx",
+              "args": [
+                "roslyn-language-server",
+                "--yes",
+                "--prerelease",
+                "--",
+                "--stdio",
+                "--daemon-mode",
+                "--autoLoadProjects"
+              ],
+              "cwd": "${PLUGIN_ROOT}",
+              "fileExtensions": {
+                ".cs": "csharp",
+                ".razor": "aspnetcorerazor",
+                ".cshtml": "aspnetcorerazor"
+              },
+              "warmupTimeoutMs": 120000
+            }
+          }
+        }
+      },
+      "mcpServers": {
+        "microsoft-learn": {
+          "type": "http",
+          "url": "https://learn.microsoft.com/api/mcp"
+        }
+      }
+    },
+    "web": {
+      "plugin": "net10-web",
+      "description": "ASP.NET Core 10: Minimal APIs, validation, OpenAPI 3.1 / Microsoft.OpenApi 2.x, SSE, auth, Web API patterns, Aspire.",
+      "skills": [
+        {
+          "name": "aspnetcore-10",
+          "origin": "local"
+        },
+        {
+          "name": "dotnet-webapi",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-aspnetcore/skills/dotnet-webapi",
+          "why": "Primary endpoint skill for controllers and minimal APIs: TypedResults, ProblemDetails, built-in AddOpenApi/MapOpenApi (explicitly forbids adding Swashbuckle on .NET 9+), .http files."
+        },
+        {
+          "name": "aspire",
+          "origin": "managedcode",
+          "path": "catalog/Frameworks/Aspire/skills/aspire",
+          "why": "GAP: Aspire 13.5.x AppHost, ServiceDefaults, WithReference/WaitFor, Aspire.Hosting.Testing with shared fixture. Most current Aspire skill found (awesome-copilot aspire targets CLI 13.1/13.2; Aaron aspire-* hard-code net9.0 and xUnit v2)."
+        }
+      ]
+    },
+    "data": {
+      "plugin": "net10-data",
+      "description": "EF Core 10: LeftJoin/RightJoin, ExecuteUpdate, named query filters, complex types/JSON, query optimization, EF patterns.",
+      "skills": [
+        {
+          "name": "efcore-10",
+          "origin": "local"
+        },
+        {
+          "name": "optimizing-ef-core-queries",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-data/skills/optimizing-ef-core-queries",
+          "why": "EF Core query/perf/correctness review (tracking, N+1, split queries, keyset paging, bulk ExecuteUpdate/Delete, DbContext overlap)."
+        },
+        {
+          "name": "create-datadriven-aspnetcore",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-data/skills/create-datadriven-aspnetcore",
+          "why": "CRUD scaffolding for Razor Pages/MVC/minimal APIs over EF Core without dotnet-aspnet-codegenerator. Known issue: recommends .WithOpenApi(), deprecated in ASP.NET Core 10 (ASPDEPR002)."
+        },
+        {
+          "name": "efcore-patterns",
+          "origin": "aaronontheweb",
+          "path": "skills/efcore-patterns",
+          "why": "GAP: migrations workflow (add/remove/idempotent scripts, never hand-edit), dedicated migration runner, ExecutionStrategy, DbContext lifetime in background services. Overlaps optimizing-ef-core-queries on tracking/N+1: Microsoft wins there."
+        }
+      ]
+    },
+    "testing": {
+      "plugin": "net10-testing",
+      "description": "Testing on .NET 10: running and filtering tests (VSTest/MTP), writing tests, coverage, testability, anti-patterns, Testcontainers, snapshots.",
+      "skills": [
+        {
+          "name": "run-tests",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/run-tests",
+          "why": "Correct dotnet test syntax for VSTest vs MTP (.NET 10 global.json test.runner), filters, TRX, dumps. Supports repo overlay."
+        },
+        {
+          "name": "filter-syntax",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/filter-syntax",
+          "why": "Hidden reference catalog (disable-model-invocation) read by run-tests; must ship alongside it."
+        },
+        {
+          "name": "platform-detection",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/platform-detection",
+          "why": "Identifies VSTest/MTP and MSTest/xUnit/NUnit/TUnit per project; routed to by run-tests and the migration skills."
+        },
+        {
+          "name": "code-testing",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/code-testing",
+          "why": "Main entry for writing/repairing tests in xUnit/NUnit/MSTest; delegates broad work to the test-engineer agent when installed."
+        },
+        {
+          "name": "code-testing-extensions",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/code-testing-extensions",
+          "why": "Hidden reference catalog (extensions/dotnet.md etc.) read by code-testing and its agents."
+        },
+        {
+          "name": "writing-mstest-tests",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/writing-mstest-tests",
+          "why": "MSTest 3/4 idioms and analyzers (team uses MSTest among others). Supports repo overlay."
+        },
+        {
+          "name": "scaffold-dotnet-test-project",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/scaffold-dotnet-test-project",
+          "why": "Create/repair test projects, solution/CI wiring, CPM-aware. Supports repo overlay."
+        },
+        {
+          "name": "test-anti-patterns",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/test-anti-patterns",
+          "why": "Severity-ranked audit of a test suite (flaky, tautological, swallowed exceptions)."
+        },
+        {
+          "name": "assertion-quality",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/assertion-quality",
+          "why": "Detects weak/presence-only assertions; self-review step for generated tests."
+        },
+        {
+          "name": "test-gap-analysis",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/test-gap-analysis",
+          "why": "Pseudo-mutation analysis: would the tests catch a bug?"
+        },
+        {
+          "name": "test-analysis-extensions",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/test-analysis-extensions",
+          "why": "Hidden reference catalog read by assertion-quality, test-anti-patterns, test-gap-analysis."
+        },
+        {
+          "name": "coverage-analysis",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/coverage-analysis",
+          "why": "Interprets/collects coverage (Cobertura), project-wide CRAP; PowerShell scripts."
+        },
+        {
+          "name": "crap-score",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/crap-score",
+          "why": "CRAP score for a named method/class; routed from coverage-analysis."
+        },
+        {
+          "name": "find-untested-sources",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/find-untested-sources",
+          "why": "Static source-to-test pairing via Roslyn file-based app; feeds the code-testing-researcher agent."
+        },
+        {
+          "name": "testability-obstacle",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/testability-obstacle",
+          "why": "Smallest production seam (TimeProvider, IFileSystem...) to make a test deterministic, e.g. token expiry/lockout logic."
+        },
+        {
+          "name": "migrate-static-to-wrapper",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/migrate-static-to-wrapper",
+          "why": "Bulk migration of DateTime.UtcNow/File/Environment calls to injected abstractions."
+        },
+        {
+          "name": "generate-testability-wrappers",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/generate-testability-wrappers",
+          "why": "Creates TimeProvider/IHttpClientFactory/System.IO.Abstractions seams + DI registration when none exist."
+        },
+        {
+          "name": "detect-static-dependencies",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test/skills/detect-static-dependencies",
+          "why": "Inventory of hard-to-test static calls; first step of the testability cluster."
+        },
+        {
+          "name": "testcontainers-integration-tests",
+          "origin": "aaronontheweb",
+          "path": "skills/testcontainers",
+          "why": "GAP: real-database integration tests (Postgres/SQL Server/Redis) with Testcontainers + Respawn. Install dir must be renamed to the frontmatter name. xUnit v2-only samples (see version notes)."
+        },
+        {
+          "name": "snapshot-testing",
+          "origin": "aaronontheweb",
+          "path": "skills/snapshot-testing",
+          "why": "GAP: Verify snapshot testing for API responses/serialized output, scrubbers, .gitattributes for *.verified.*. Uses Verify.Xunit (v2); xUnit v3 needs Verify.XunitV3."
+        }
+      ]
+    },
+    "build": {
+      "plugin": "net10-build",
+      "description": "MSBuild and NuGet on .NET 10: build failures, Directory.Build organization, Central Package Management, container publishing.",
+      "skills": [
+        {
+          "name": "msbuild",
+          "origin": "microsoft",
+          "path": "plugins/dotnet/skills/msbuild",
+          "why": "Self-contained MSBuild entry (bundled references for binlog capture/replay, anti-patterns, incremental build, perf). No MCP needed; replaces the 20 dotnet-msbuild specialists."
+        },
+        {
+          "name": "directory-build-organization",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-msbuild/skills/directory-build-organization",
+          "why": "Directory.Build.props/targets layering for multi-project solutions; the only specialist not bundled in msbuild references. Self-contained."
+        },
+        {
+          "name": "convert-to-cpm",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-nuget/skills/convert-to-cpm",
+          "why": "Central Package Management conversion/version alignment with baseline binlog comparison."
+        },
+        {
+          "name": "sdk-container-publishing",
+          "origin": "aaronontheweb",
+          "path": "skills/sdk-container-publishing",
+          "why": "GAP: dotnet publish /t:PublishContainer (no Dockerfile), ContainerImageTags footgun, multi-arch, chiseled/AOT images, CI push. Uses net10.0 examples."
+        }
+      ]
+    },
+    "diag": {
+      "plugin": "net10-diag",
+      "description": "Diagnostics on .NET 10: performance analysis, traces, dumps, BenchmarkDotNet, OpenTelemetry, decompiling with ILSpy.",
+      "skills": [
+        {
+          "name": "analyzing-dotnet-performance",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-diag/skills/analyzing-dotnet-performance",
+          "why": "~50 perf anti-patterns (async, LINQ, strings, regex, serialization, I/O)."
+        },
+        {
+          "name": "dotnet-trace-collect",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-diag/skills/dotnet-trace-collect",
+          "why": "Choosing/collecting traces (dotnet-trace, dotnet-monitor, perfcollect, collect-linux on .NET 10) incl. containers."
+        },
+        {
+          "name": "dump-collect",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-diag/skills/dump-collect",
+          "why": "Crash/hang dump configuration incl. Docker/Kubernetes; hard dependency of dotnet-trace-collect."
+        },
+        {
+          "name": "microbenchmarking",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-diag/skills/microbenchmarking",
+          "why": "BenchmarkDotNet design/run/compare."
+        },
+        {
+          "name": "opentelemetry-net-instrumentation",
+          "origin": "aaronontheweb",
+          "path": "skills/opentelementry-dotnet-instrumentation",
+          "why": "GAP: ActivitySource/Meter/ILogger instrumentation, OTel SDK + OTLP setup, semantic naming, .NET 10 W3C propagator default change. Install dir must be renamed (upstream dir has a typo)."
+        },
+        {
+          "name": "ilspy-decompile",
+          "origin": "aaronontheweb",
+          "path": "skills/ilspy-decompile",
+          "why": "GAP: decompile NuGet/framework assemblies with ilspycmd (dnx) to check real behaviour instead of guessing."
+        }
+      ]
+    },
+    "upgrade": {
+      "plugin": "net10-upgrade",
+      "description": "Upgrades: .NET 8 -> 9 -> 10 (and 10 -> 11 when you decide), nullable references, AOT compatibility, VSTest -> MTP, xUnit v3, MSTest v4.",
+      "skills": [
+        {
+          "name": "migrate-dotnet8-to-dotnet9",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9",
+          "why": "Required first hop for net8.0 (LTS) projects; migrate-dotnet9-to-dotnet10 tells users to run it first."
+        },
+        {
+          "name": "migrate-dotnet9-to-dotnet10",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10",
+          "why": "9 -> 10 incl. ASP.NET Core 10 (WithOpenApi deprecation, OpenAPI v2), EF Core 10, SDK/NuGet (NU1510), Ubuntu base images."
+        },
+        {
+          "name": "migrate-dotnet10-to-dotnet11",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11",
+          "why": "10 -> 11 incl. C# 15, EF Core 11, hardware baseline; references say .NET 11 still preview-tracking."
+        },
+        {
+          "name": "migrate-nullable-references",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-upgrade/skills/migrate-nullable-references",
+          "why": "Project-wide NRT adoption with ASP.NET Core/EF Core references; optional pwsh scanner."
+        },
+        {
+          "name": "dotnet-aot-compat",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-upgrade/skills/dotnet-aot-compat",
+          "why": "Trim/AOT warning resolution (IL2026/IL3050) for minimal-API/AOT services."
+        },
+        {
+          "name": "migrate-vstest-to-mtp",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp",
+          "why": "VSTest -> Microsoft.Testing.Platform incl. .NET 10 global.json test.runner; covers MSTest/NUnit/xUnit."
+        },
+        {
+          "name": "migrate-xunit-to-xunit-v3",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test-migration/skills/migrate-xunit-to-xunit-v3",
+          "why": "xUnit v2 -> xunit.v3 (team uses xUnit)."
+        },
+        {
+          "name": "migrate-mstest-v3-to-v4",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-test-migration/skills/migrate-mstest-v3-to-v4",
+          "why": "MSTest 3 -> 4 breaking changes (team uses MSTest)."
+        }
+      ]
+    },
+    "ai": {
+      "plugin": "net10-ai",
+      "description": "AI in .NET 10 apps: technology selection (Microsoft.Extensions.AI, Agent Framework, ML.NET, ONNX) and building MCP servers in C#.",
+      "skills": [
+        {
+          "name": "technology-selection",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-ai/skills/technology-selection",
+          "why": "Choosing ML.NET / Microsoft.Extensions.AI / Agent Framework / ONNX / Ollama; RAG and agentic references."
+        },
+        {
+          "name": "dotnet-mcp-builder",
+          "origin": "awesome-copilot",
+          "path": "skills/dotnet-mcp-builder",
+          "why": "GAP: MCP servers in ASP.NET Core/Generic Host on ModelContextProtocol 2.x (stateless HTTP default, 2026-07-28 spec deprecations). Chosen over managedcode mcp (similar currency, thinner references)."
+        }
+      ]
+    },
+    "blazor": {
+      "plugin": "net10-blazor",
+      "optional": true,
+      "description": "Opt-in: Blazor on .NET 10 (components, forms, auth, prerendering, JS interop) from Microsoft's dotnet-blazor plugin.",
+      "skills": [
+        {
+          "name": "author-component",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-blazor/skills/author-component",
+          "why": "Microsoft Blazor pack; skills cross-reference each other, so they ship together."
+        },
+        {
+          "name": "collect-user-input",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-blazor/skills/collect-user-input",
+          "why": "Microsoft Blazor pack; skills cross-reference each other, so they ship together."
+        },
+        {
+          "name": "configure-auth",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-blazor/skills/configure-auth",
+          "why": "Microsoft Blazor pack; skills cross-reference each other, so they ship together."
+        },
+        {
+          "name": "coordinate-components",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-blazor/skills/coordinate-components",
+          "why": "Microsoft Blazor pack; skills cross-reference each other, so they ship together."
+        },
+        {
+          "name": "create-blazor-project",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-blazor/skills/create-blazor-project",
+          "why": "Microsoft Blazor pack; skills cross-reference each other, so they ship together."
+        },
+        {
+          "name": "fetch-and-send-data",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-blazor/skills/fetch-and-send-data",
+          "why": "Microsoft Blazor pack; skills cross-reference each other, so they ship together."
+        },
+        {
+          "name": "plan-ui-change",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-blazor/skills/plan-ui-change",
+          "why": "Microsoft Blazor pack; skills cross-reference each other, so they ship together."
+        },
+        {
+          "name": "support-prerendering",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-blazor/skills/support-prerendering",
+          "why": "Microsoft Blazor pack; skills cross-reference each other, so they ship together."
+        },
+        {
+          "name": "use-js-interop",
+          "origin": "microsoft",
+          "path": "plugins/dotnet-blazor/skills/use-js-interop",
+          "why": "Microsoft Blazor pack; skills cross-reference each other, so they ship together."
+        }
+      ]
+    },
+    "net11": {
+      "plugin": "net10-next",
+      "optional": true,
+      "description": "Opt-in: only for projects that have moved to net11.0. Microsoft's .NET 11 API skills (Process, System.Text.Json); pairs with migrate-dotnet10-to-dotnet11.",
+      "skills": [
+        {
+          "name": "process-api-net11",
+          "origin": "microsoft",
+          "path": "plugins/dotnet11/skills/process-api-net11",
+          "why": "Official .NET 11 API skills; gated to net11.0 in their own descriptions."
+        },
+        {
+          "name": "system-text-json-net11",
+          "origin": "microsoft",
+          "path": "plugins/dotnet11/skills/system-text-json-net11",
+          "why": "Official .NET 11 API skills; gated to net11.0 in their own descriptions."
+        }
+      ]
+    }
+  },
+  "excluded": [
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet/skills/csharp-expert",
+      "reason": "Marketplace router: tells users to install dotnet/skills plugins for missing specialists, which fights a curated vendored tree; broad trigger adds a routing hop. Its C# fallback is covered by csharp-refactoring + general model knowledge."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-advanced/skills/dotnet-pinvoke",
+      "reason": "Native interop (P/Invoke/LibraryImport) is out of scope for web/backend apps."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-advanced/skills/vectorization",
+      "reason": "SIMD/TensorPrimitives work is niche for web APIs; analyzing-dotnet-performance covers mainstream perf."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-advanced/skills/nuget-trusted-publishing",
+      "reason": "Only for publishing packages to nuget.org via GitHub OIDC; team ships apps. Add if a shared library is published."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-aspnetcore/skills/convert-blazor-server-to-webapp",
+      "reason": "Pre-.NET 8 Blazor Server migration; team builds APIs/MVC, not Blazor."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-blazor/skills/use-igniteui-blazor",
+      "reason": "Third-party Infragistics Ignite UI component library; exclude even from a Blazor pack unless that library is used."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-diag/skills/android-tombstone-symbolication",
+      "reason": "Mobile (MAUI/Mono) native crash symbolication."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-diag/skills/apple-crash-symbolication",
+      "reason": "Mobile (MAUI/Mono) native crash symbolication."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-diag/skills/clr-activation-debugging",
+      "reason": ".NET Framework shim/mscoree activation only; irrelevant to .NET 10."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-experimental/skills/exp-mock-usage-analysis",
+      "reason": "Experimental plugin, not listed in either marketplace.json; referenced only softly (test-anti-patterns, test-quality-auditor agent)."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-experimental/skills/exp-test-maintainability",
+      "reason": "Experimental plugin, not listed in either marketplace.json; referenced only softly (test-anti-patterns, test-quality-auditor agent)."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-maui/skills/dotnet-maui-doctor",
+      "reason": "MAUI/mobile: out of scope."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-maui/skills/maui-app-lifecycle",
+      "reason": "MAUI/mobile: out of scope."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-maui/skills/maui-collectionview",
+      "reason": "MAUI/mobile: out of scope."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-maui/skills/maui-data-binding",
+      "reason": "MAUI/mobile: out of scope."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-maui/skills/maui-dependency-injection",
+      "reason": "MAUI/mobile: out of scope."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-maui/skills/maui-safe-area",
+      "reason": "MAUI/mobile: out of scope."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-maui/skills/maui-shell-navigation",
+      "reason": "MAUI/mobile: out of scope."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-maui/skills/maui-theming",
+      "reason": "MAUI/mobile: out of scope."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/binlog-failure-analysis",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/binlog-generation",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/build-parallelism",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/build-perf-baseline",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/build-perf-diagnostics",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/check-bin-obj-clash",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/copy-to-output-directory",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/eliminate-redundant-restores",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/eval-performance",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/extension-points",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/find-repeated-work-within-one-build",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/including-generated-files",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/incremental-build",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/item-management",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/msbuild-antipatterns",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/msbuild-modernization",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/property-patterns",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/resolve-project-references",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/target-authoring",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-msbuild/skills/troubleshoot-binlog-mcp",
+      "reason": "Superseded by the core msbuild skill, which bundles references for these topics and says not to load the specialist plugin; several assume the binlog MCP server; ~20 extra descriptions would crowd skill routing. msbuild-modernization (legacy non-SDK projects) is not needed on .NET 10 code."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-template-engine/skills/template-authoring",
+      "reason": "dotnet new usage is basic agent knowledge; template authoring is niche. Optional: template-instantiation (CPM-aware project creation)."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-template-engine/skills/template-comparison",
+      "reason": "dotnet new usage is basic agent knowledge; template authoring is niche. Optional: template-instantiation (CPM-aware project creation)."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-template-engine/skills/template-discovery",
+      "reason": "dotnet new usage is basic agent knowledge; template authoring is niche. Optional: template-instantiation (CPM-aware project creation)."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-template-engine/skills/template-instantiation",
+      "reason": "dotnet new usage is basic agent knowledge; template authoring is niche. Optional: template-instantiation (CPM-aware project creation)."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-template-engine/skills/template-smart-defaults",
+      "reason": "dotnet new usage is basic agent knowledge; template authoring is niche. Optional: template-instantiation (CPM-aware project creation)."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-template-engine/skills/template-validation",
+      "reason": "dotnet new usage is basic agent knowledge; template authoring is niche. Optional: template-instantiation (CPM-aware project creation)."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-test/skills/code-testing-agent",
+      "reason": "Legacy alias for code-testing (disable-model-invocation); would only add a dead name."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-test/skills/mtp-hot-reload",
+      "reason": "MTP console hot-reload loop is niche; run-tests/platform-detection mention it only as a route."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-test/skills/test-smell-detection",
+      "reason": "Academic testsmells.org taxonomy duplicating test-anti-patterns. Needed only if the test-quality-auditor agent is vendored."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-test/skills/test-tagging",
+      "reason": "Niche audit flavours (trait tagging, per-test A-F grades, revision-bound red/green proof). Add them if the test-engineer/test-quality-auditor agents are vendored, since those agents route to them."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-test/skills/grade-tests",
+      "reason": "Niche audit flavours (trait tagging, per-test A-F grades, revision-bound red/green proof). Add them if the test-engineer/test-quality-auditor agents are vendored, since those agents route to them."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-test/skills/test-value-evidence",
+      "reason": "Niche audit flavours (trait tagging, per-test A-F grades, revision-bound red/green proof). Add them if the test-engineer/test-quality-auditor agents are vendored, since those agents route to them."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-test-migration/skills/migrate-mstest-v1v2-to-v3",
+      "reason": "Legacy MSTest v1/v2 (QualityTools) is not expected in .NET 10 codebases; v3-to-v4 refers to it only for pre-v3 sources."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-test-migration/skills/migrate-nunit-to-mstest",
+      "reason": "Framework consolidation onto MSTest is an org decision; team deliberately uses NUnit/xUnit/MSTest. Add if consolidating."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-test-migration/skills/migrate-xunit-to-mstest",
+      "reason": "Framework consolidation onto MSTest is an org decision; team deliberately uses NUnit/xUnit/MSTest. Add if consolidating."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-upgrade/skills/thread-abort-migration",
+      "reason": ".NET Framework Thread.Abort/Response.End migration; not applicable."
+    },
+    {
+      "origin": "microsoft",
+      "path": "plugins/dotnet-winforms/skills/winforms-expert",
+      "reason": "Windows Forms: out of scope."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/microsoft-extensions-configuration",
+      "reason": "Good options-validation content, but overlaps managedcode microsoft-extensions (chosen: one skill for DI+config+logging+HttpClientFactory); advanced file is Akka-specific."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/microsoft-extensions-dependency-injection",
+      "reason": "Overlaps managedcode microsoft-extensions; frontmatter name dependency-injection-patterns != dir; Akka.Hosting sections."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/aot-trimming",
+      "reason": "Overlaps Microsoft dotnet-aot-compat (prefer Microsoft)."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/csharp-nullable-reference-types",
+      "reason": "Overlaps Microsoft migrate-nullable-references (prefer Microsoft)."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/crap-analysis",
+      "reason": "Overlaps Microsoft crap-score/coverage-analysis; OpenCover/ReportGenerator workflow."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/package-management",
+      "reason": "Overlaps Microsoft convert-to-cpm."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/project-structure",
+      "reason": "Overlaps directory-build-organization + convert-to-cpm; frontmatter name dotnet-project-structure != dir."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/database-performance",
+      "reason": "Overlaps Microsoft optimizing-ef-core-queries; CQRS/Dapper-oriented."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/csharp-coding-standards",
+      "reason": "Opinionated house style (bans AutoMapper/Mapster); overlaps csharp-refactoring modernization; name modern-csharp-coding-standards != dir."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/csharp-type-design-performance",
+      "reason": "Overlaps analyzing-dotnet-performance; name type-design-performance != dir."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/csharp-api-design",
+      "reason": "About NuGet library/wire compatibility, not HTTP API design; overlaps dotnet-breaking-changes; name api-design != dir."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/aspire-service-defaults",
+      "reason": "Hard-codes net9.0 TFM; covered by managedcode aspire (13.5.x)."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/aspire-integration-testing",
+      "reason": "xUnit v2 + Microsoft.NET.Test.Sdk/xunit.runner.visualstudio (VSTest only), --collect:\"XPlat Code Coverage\"; covered by managedcode aspire references/testing.md."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/aspire-configuration",
+      "reason": "Narrow Aspire env-var config pattern; covered by managedcode aspire."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/dotnet-devcert-trust",
+      "reason": "Linux dev-cert repair with sudo rm/update-ca-certificates; risky for agents, niche. Keep as manual runbook if Linux dev boxes need it."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/local-tools",
+      "reason": "Minor value; CI samples use VSTest-only --collect:\"XPlat Code Coverage\"; name dotnet-local-tools != dir."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/slopwatch",
+      "reason": "Requires a third-party global tool; name dotnet-slopwatch != dir. Reasonable later addition for agent-output hygiene."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/akka-aspire-configuration",
+      "reason": "Akka.NET (also name != dir)."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/akka-best-practices",
+      "reason": "Akka.NET."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/akka-hosting-actor-patterns",
+      "reason": "Akka.NET."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/akka-management",
+      "reason": "Akka.NET."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/akka-testing-patterns",
+      "reason": "Akka.NET."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/playwright-blazor",
+      "reason": "Blazor UI testing; name playwright-blazor-testing != dir."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/mjml-email-templates",
+      "reason": "Email templating niche."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/verify-email-snapshots",
+      "reason": "Email-specific Verify usage; snapshot-testing covers Verify."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/marketplace-publishing",
+      "reason": "Maintainer workflow for that repo."
+    },
+    {
+      "origin": "aaronontheweb",
+      "path": "skills/skills-index-snippets",
+      "reason": "Maintainer workflow for that repo."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Frameworks/Minimal-APIs/skills/minimal-apis",
+      "reason": "Overlaps Microsoft dotnet-webapi; recommends .WithOpenApi() (deprecated in ASP.NET Core 10, ASPDEPR002); compatibility says \"ASP.NET Core 6+, preferably .NET 8+\"."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Frameworks/Web-API/skills/web-api",
+      "reason": "Overlaps Microsoft dotnet-webapi (prefer Microsoft); controller/JsonPatch/OData guidance not needed by default."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Frameworks/Entity-Framework-Core/skills/entity-framework-core",
+      "reason": "Generic; compatibility says \"EF Core 7+ (preferably 8/9)\", labels compiled queries as EF Core 9, RowVersion concurrency sample is SQL Server-only (SQLite has no rowversion). Overlaps optimizing-ef-core-queries + efcore-patterns."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Testing/xUnit/skills/xunit",
+      "reason": "Overlaps run-tests/code-testing; mandates managedcode \"Ralph Loop\", AGENTS.md edits and a fixed result format."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Testing/NUnit/skills/nunit",
+      "reason": "Overlaps run-tests/code-testing; hard-codes net8.0; Ralph Loop process."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Testing/MSTest/skills/mstest",
+      "reason": "Overlaps writing-mstest-tests/run-tests."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Testing/Coverlet/skills/coverlet",
+      "reason": "Overlaps coverage-analysis."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Tools/Modern-CSharp/skills/modern-csharp",
+      "reason": "C# 14-aware but overlaps csharp-refactoring \"modernize\"; Ralph Loop + AGENTS.md process; routes to managedcode dotnet/analyzer-config/architecture skills not in tree."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Frameworks/Worker-Services/skills/worker-services",
+      "reason": "Hard-codes net8.0; hosted-service guidance already in microsoft-extensions references."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Platform/Project-Setup/skills/project-setup",
+      "reason": "Directory.Packages.props sample pins Swashbuckle.AspNetCore 6.6.2; overlaps directory-build-organization/convert-to-cpm."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Libraries/MCP/skills/mcp",
+      "reason": "Current (SDK 2.2) but overlaps dotnet-mcp-builder; keep one MCP skill."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Libraries/Microsoft-Extensions-AI/skills/microsoft-extensions-ai",
+      "reason": "70-file bundle; overlaps technology-selection references/llm.md + rag.md."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Platform/Code-Review/skills/code-review",
+      "reason": "Name collides with the Claude Code built-in code-review skill."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Platform/DotNet/skills/dotnet",
+      "reason": "Router for the managedcode catalog (same problem as csharp-expert)."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/*/Official-*/skills/*",
+      "reason": "Mirrors of Microsoft dotnet/skills (byte-identical SKILL.md); vendor from Microsoft directly."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "skills/aspire",
+      "reason": "Name collides with managedcode aspire; targets Aspire CLI 13.1/13.2 and its testing reference uses xunit v2 + VSTest packages with Version=\"*\"."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "skills/microsoft-docs",
+      "reason": "Name collides with microsoft-skills microsoft-docs (selected); this variant adds Context7/Aspire-MCP routing."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "skills/aspnet-minimal-api-openapi",
+      "reason": "Thin prompt-style skill (41 lines) superseded by dotnet-webapi."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "skills/csharp-xunit",
+      "reason": "xUnit v2 package set (xunit + xunit.runner.visualstudio + Microsoft.NET.Test.Sdk, VSTest only); recommends FluentAssertions (commercial licence from v8)."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "skills/csharp-nunit",
+      "reason": "Thin; VSTest-only package set (NUnit3TestAdapter + Microsoft.NET.Test.Sdk)."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "skills/csharp-mstest",
+      "reason": "Overlaps writing-mstest-tests."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "skills/ef-core",
+      "reason": "Thin (75 lines); overlaps Microsoft data skills."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "skills/csharp-async",
+      "reason": "Thin (49 lines); overlaps analyzing-dotnet-performance async references."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "skills/dotnet-upgrade",
+      "reason": "Prompt list targeting .NET 8 (net8.0 TFM, Startup.cs->Program.cs); superseded by migrate-dotnet*-to-dotnet*."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "skills/dotnet-best-practices",
+      "reason": "Generic; \".NET 8 optimizations\"."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "skills/nuget-manager",
+      "reason": "Overlaps convert-to-cpm; \".NET 8.0 SDK or later\"."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "skills/containerize-aspnetcore",
+      "reason": "Dockerfile-first; sdk-container-publishing preferred (no Dockerfile)."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "skills/security-review",
+      "reason": "No C#/.NET coverage (JS/TS/Python/Java/PHP/Go/Ruby/Rust) and name collides with the Claude Code built-in security-review."
+    },
+    {
+      "origin": "awesome-copilot",
+      "path": "instructions/*.instructions.md",
+      "reason": "Not agentskills SKILL.md (Copilot applyTo instructions); security-and-owasp and aspnet-rest-apis would need conversion."
+    },
+    {
+      "origin": "microsoft-skills",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/*",
+      "reason": "Azure SDK client skills; add per Azure service actually used."
+    },
+    {
+      "origin": "managedcode",
+      "path": "catalog/Frameworks/ASP.NET-Core/skills/aspnet-core",
+      "reason": "Polly v7 AddPolicyHandler, UseStaticFiles + MapBlazorHub middleware order: conflicts with ASP.NET Core 10 guidance (aspnetcore-10, dotnet-webapi)."
+    }
+  ]
+}

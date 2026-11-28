@@ -1,0 +1,58 @@
+{
+  "name": "net10-skills",
+  "owner": {
+    "name": "codehepta"
+  },
+  "plugins": [
+    {
+      "name": "net10-core",
+      "source": "./plugins/net10-core",
+      "description": ".NET 10 core: version guardrails, C# 14, SDK/CLI, file-based apps, refactoring, breaking changes, Microsoft Learn lookups. Ships the C# language server (LSP) and the Microsoft Learn MCP server."
+    },
+    {
+      "name": "net10-web",
+      "source": "./plugins/net10-web",
+      "description": "ASP.NET Core 10: Minimal APIs, validation, OpenAPI 3.1 / Microsoft.OpenApi 2.x, SSE, auth, Web API patterns, Aspire."
+    },
+    {
+      "name": "net10-data",
+      "source": "./plugins/net10-data",
+      "description": "EF Core 10: LeftJoin/RightJoin, ExecuteUpdate, named query filters, complex types/JSON, query optimization, EF patterns."
+    },
+    {
+      "name": "net10-testing",
+      "source": "./plugins/net10-testing",
+      "description": "Testing on .NET 10: running and filtering tests (VSTest/MTP), writing tests, coverage, testability, anti-patterns, Testcontainers, snapshots."
+    },
+    {
+      "name": "net10-build",
+      "source": "./plugins/net10-build",
+      "description": "MSBuild and NuGet on .NET 10: build failures, Directory.Build organization, Central Package Management, container publishing."
+    },
+    {
+      "name": "net10-diag",
+      "source": "./plugins/net10-diag",
+      "description": "Diagnostics on .NET 10: performance analysis, traces, dumps, BenchmarkDotNet, OpenTelemetry, decompiling with ILSpy."
+    },
+    {
+      "name": "net10-upgrade",
+      "source": "./plugins/net10-upgrade",
+      "description": "Upgrades: .NET 8 -> 9 -> 10 (and 10 -> 11 when you decide), nullable references, AOT compatibility, VSTest -> MTP, xUnit v3, MSTest v4."
+    },
+    {
+      "name": "net10-ai",
+      "source": "./plugins/net10-ai",
+      "description": "AI in .NET 10 apps: technology selection (Microsoft.Extensions.AI, Agent Framework, ML.NET, ONNX) and building MCP servers in C#."
+    },
+    {
+      "name": "net10-blazor",
+      "source": "./plugins/net10-blazor",
+      "description": "Opt-in: Blazor on .NET 10 (components, forms, auth, prerendering, JS interop) from Microsoft's dotnet-blazor plugin."
+    },
+    {
+      "name": "net10-next",
+      "source": "./plugins/net10-next",
+      "description": "Opt-in: only for projects that have moved to net11.0. Microsoft's .NET 11 API skills (Process, System.Text.Json); pairs with migrate-dotnet10-to-dotnet11."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "net10-upgrade",
+  "version": "1.0.0",
+  "description": "Upgrades: .NET 8 -> 9 -> 10 (and 10 -> 11 when you decide), nullable references, AOT compatibility, VSTest -> MTP, xUnit v3, MSTest v4.",
+  "author": {
+    "name": "codehepta"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dotnet",
+    "net10",
+    "csharp",
+    "upgrade"
+  ],
+  "skills": [
+    "./skills/"
+  ]
+}
