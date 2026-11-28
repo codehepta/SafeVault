@@ -43,4 +43,6 @@ sample, not a benchmark. Every result below was rebuilt on net10.0 afterwards.
 
 ## Re-run after the fix
 
-(filled in below)
+| Task | Model | With skills (fixed rule) |
+|---|---|---|
+| T3 OpenAPI + tracing | Opus 5.5 | Correct: same OpenAPI/YAML code, OpenTelemetry **1.21.0** kept; explained that the transitive `System.Diagnostics.DiagnosticSource` 11.0.0 ships `lib/net10.0` and is supported. 20 calls, 2m52s |
