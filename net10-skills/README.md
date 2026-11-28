@@ -75,9 +75,23 @@ dışarıda bırakılan 114 skill ve gerekçesi: `tree.json` → `excluded`.
 Önce ağacı tek bir yerde tutun. Şu an `codehepta/SafeVault` deposunun `net10-skills/` klasöründe;
 **önerilen**, kendi deposuna taşımak (aşağıda "Kendi deposuna taşıma"). Komutlarda iki seçeneği de gösteriyorum.
 
-### Yol A — Claude Code eklenti marketplace'i (önerilen, otomatik güncelleme)
+### Yol A — Claude Code eklenti marketplace'i (önerilen)
 
-Her makinede bir kez, `~/.claude/settings.json` içine (hazır şablon: `templates/claude-settings.user.json`):
+**A1. Klon + yerel marketplace** (bu ortamda uçtan uca test edildi). Her makinede bir kez:
+
+```bash
+git clone https://github.com/codehepta/SafeVault.git ~/src/SafeVault
+claude plugin marketplace add ~/src/SafeVault/net10-skills
+for p in core web data testing build diag upgrade; do claude plugin install net10-$p@net10-skills; done
+claude plugin list
+```
+
+Eklentiler klasörden yerinde yüklenir: güncelleme için `git -C ~/src/SafeVault pull` yeterli (sonraki oturumda
+ya da `/reload-plugins` ile devreye girer).
+
+**A2. Ayarlarla otomatik kayıt** (klon gerekmez). `~/.claude/settings.json` içine (şablon: `templates/claude-settings.user.json`).
+Claude Code, ayarlarda bildirilen ama makinede olmayan marketplace'i **oturum başladıktan sonra arka planda** klonlar ve
+etkin eklentileri indirir (`claude plugin ...` alt komutları bunu tetiklemez; bir oturum açın):
 
 ```json
 {
