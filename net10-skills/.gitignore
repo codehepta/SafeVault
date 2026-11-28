@@ -2,3 +2,5 @@ bin/
 obj/
 *.db
 .vs/
+__pycache__/
+*.pyc
