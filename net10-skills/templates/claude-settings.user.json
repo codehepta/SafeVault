@@ -3,9 +3,7 @@
     "net10-skills": {
       "source": {
         "source": "github",
-        "repo": "codehepta/SafeVault",
-        "path": "net10-skills/.claude-plugin/marketplace.json",
-        "sparsePaths": ["net10-skills"]
+        "repo": "codehepta/net10-skills"
       }
     }
   },

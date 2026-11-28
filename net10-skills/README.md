@@ -11,7 +11,7 @@ Cursor, Gemini CLI) **.NET 10'u doğru yazdıran** bir skill ağacı. Üç katma
 3. **Topluluk skill'leri** (Aaronontheweb, managedcode, github/awesome-copilot, microsoft/skills): yalnızca
    Microsoft'un kapsamadığı boşlukları dolduranlar (Testcontainers, OpenTelemetry, Aspire, Microsoft Learn araması...).
 
-Toplam **69 skill, 10 dal** (8 varsayılan + 2 isteğe bağlı). Tek bir git deposu; her makinede aynı içerik.
+Toplam **69 skill, 10 dal** (8 varsayılan + 2 isteğe bağlı). Tek bir git deposu (`codehepta/net10-skills`); her makinede aynı içerik.
 
 ---
 
@@ -38,7 +38,7 @@ ince .NET 10 bilgi skill'leri + *.NET 10'da gerçekten derlenmeyen* guard testle
 ## Ağaç
 
 ```
-net10-skills/
+net10-skills/   (bu depo)
 ├── .claude-plugin/marketplace.json      Claude Code marketplace  ("net10-skills")
 ├── .github/plugin/marketplace.json      GitHub Copilot CLI / VS Code
 ├── .cursor-plugin/marketplace.json      Cursor
@@ -60,7 +60,7 @@ net10-skills/
 │   ├── net10-blazor/    9  (isteğe bağlı) Microsoft Blazor paketi
 │   └── net10-next/      2  (isteğe bağlı) process-api-net11, system-text-json-net11 — sadece net11.0'a geçen projeler
 ├── scripts/            sync.py, validate.py, install.sh, install.ps1, verify-examples.sh
-├── tests/guards/       .NET 11 kodu: net10.0'da belirtilen hata koduyla DERLENMEMELİ (12 dosya)
+├── tests/guards/       .NET 11 kodu: net10.0'da belirtilen hata koduyla DERLENMEMELİ (11 dosya)
 ├── tests/runtime/      EF Core 10 (SQLite) ve ASP.NET Core 10 (TestServer) çalışma zamanı kontrolleri
 ├── tests/scenarios/    önce/sonra görevleri, başlangıç projesi, sonuçlar
 └── templates/          .claude/settings.json ve AGENTS.md/CLAUDE.md parçaları
@@ -72,38 +72,32 @@ dışarıda bırakılan 114 skill ve gerekçesi: `tree.json` → `excluded`.
 
 ## Kurulum (birden çok makine)
 
-Önce ağacı tek bir yerde tutun. Şu an `codehepta/SafeVault` deposunun `net10-skills/` klasöründe;
-**önerilen**, kendi deposuna taşımak (aşağıda "Kendi deposuna taşıma"). Komutlarda iki seçeneği de gösteriyorum.
+Ağaç tek bir depoda: `codehepta/net10-skills`. Her makine aynı commit'i görür; güncellemeyi bu depo taşır.
 
 ### Yol A — Claude Code eklenti marketplace'i (önerilen)
 
-**A1. Klon + yerel marketplace** (bu ortamda uçtan uca test edildi). Her makinede bir kez:
+Her makinede bir kez:
 
 ```bash
-git clone https://github.com/codehepta/SafeVault.git ~/src/SafeVault
-claude plugin marketplace add ~/src/SafeVault/net10-skills
+claude plugin marketplace add codehepta/net10-skills
 for p in core web data testing build diag upgrade; do claude plugin install net10-$p@net10-skills; done
 claude plugin list
 ```
 
-Eklentiler klasörden yerinde yüklenir: güncelleme için `git -C ~/src/SafeVault pull` yeterli (sonraki oturumda
-ya da `/reload-plugins` ile devreye girer).
+- Oturum içinden aynısı: `/plugin marketplace add codehepta/net10-skills`, sonra `/plugin` menüsünden dalları kurun.
+- GitHub SSH anahtarı olmayan makinelerde önce: `export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` (Windows: `setx CLAUDE_CODE_PLUGIN_PREFER_HTTPS 1`).
+- Depo özelse, her makinede git'in bu depoya erişimi olmalı (SSH anahtarı veya `gh auth login`).
+- Güncelleme: `claude plugin marketplace update net10-skills` (veya `/plugin` menüsünden otomatik güncellemeyi açın).
+  Yeni içerik `tree.json` içindeki `version` artırıldığında "güncelleme var" olarak görünür.
+- Belirli bir sürüme sabitlemek için: `claude plugin marketplace add codehepta/net10-skills#<tag-veya-dal>`.
 
-**A2. Ayarlarla otomatik kayıt** (klon gerekmez). `~/.claude/settings.json` içine (şablon: `templates/claude-settings.user.json`).
-Claude Code, ayarlarda bildirilen ama makinede olmayan marketplace'i **oturum başladıktan sonra arka planda** klonlar ve
-etkin eklentileri indirir (`claude plugin ...` alt komutları bunu tetiklemez; bir oturum açın):
+**Ayarlarla otomatik kurulum (komut yazmadan).** `~/.claude/settings.json` (makine geneli) veya bir .NET deposunun
+`.claude/settings.json` dosyası (ekip geneli, commit'leyin) içine — hazır şablonlar `templates/` altında:
 
 ```json
 {
   "extraKnownMarketplaces": {
-    "net10-skills": {
-      "source": {
-        "source": "github",
-        "repo": "codehepta/SafeVault",
-        "path": "net10-skills/.claude-plugin/marketplace.json",
-        "sparsePaths": ["net10-skills"]
-      }
-    }
+    "net10-skills": { "source": { "source": "github", "repo": "codehepta/net10-skills" } }
   },
   "enabledPlugins": {
     "net10-core@net10-skills": true,
@@ -117,28 +111,26 @@ etkin eklentileri indirir (`claude plugin ...` alt komutları bunu tetiklemez; b
 }
 ```
 
-- Marketplace bir alt klasörde olduğu için `claude plugin marketplace add` yerine `path` alanlı bu ayar gerekir.
-  Dal birleştirilene kadar `"ref": "claude/dreamy-galileo-mbrqur"` ekleyin.
-- Ağaç kendi deposuna taşındıysa tek komut yeter: `claude plugin marketplace add codehepta/net10-skills`
-  ve `claude plugin install net10-core@net10-skills` (diğer dallar için tekrarlayın).
-- GitHub SSH anahtarı olmayan makinelerde: `export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
-- **Ekip/proje bazında**: aynı JSON'u bir .NET deposunun `.claude/settings.json` dosyasına koyup commit'leyin
-  (`templates/claude-settings.project.json`). Klasöre güvenen her ekip üyesine eklentiler otomatik önerilir.
-- Güncelleme: `claude plugin marketplace update net10-skills` (veya `/plugin` menüsünden otomatik güncellemeyi açın).
+Claude Code ayarlarda bildirilen ama makinede olmayan marketplace'i oturum başladıktan sonra arka planda klonlar ve
+etkin eklentileri indirir. Depo ayarları, klasöre güven ("trust") verildikten sonra uygulanır.
 
 `net10-core` eklentisi ayrıca Microsoft'un **C# dil sunucusunu (LSP)** ve **Microsoft Learn MCP** sunucusunu getirir.
+
+**Diğer ajanların marketplace'leri** de bu depoda hazır: GitHub Copilot CLI (`/plugin marketplace add codehepta/net10-skills`),
+VS Code (`"chat.plugins.marketplaces": ["codehepta/net10-skills"]`), Cursor (`.cursor-plugin/`) ve Codex
+(`codex plugin marketplace add codehepta/net10-skills`).
 
 ### Yol B — Her ajan için betik (Claude Code, Codex, Copilot CLI, Cursor, Gemini)
 
 ```bash
-git clone https://github.com/codehepta/SafeVault.git ~/src/SafeVault        # ya da ayrı net10-skills deposu
-cd ~/src/SafeVault/net10-skills
+git clone https://github.com/codehepta/net10-skills.git ~/src/net10-skills
+cd ~/src/net10-skills
 
 bash scripts/install.sh                                   # Claude Code, varsayılan 8 dal, symlink
 bash scripts/install.sh --agent all                       # + ~/.agents (Codex/Copilot/Gemini) + ~/.copilot + ~/.cursor
 bash scripts/install.sh --domain core,web,data            # sadece bazı dallar
 bash scripts/install.sh --domain blazor                   # isteğe bağlı dal
-bash scripts/install.sh --only local                      # sadece bizim 4 .NET 10 skill'i (Microsoft eklentilerini ayrıca kuranlar için)
+bash scripts/install.sh --only local                      # sadece bizim 4 .NET 10 skill'i
 bash scripts/install.sh --list                            # ağacı yazdır
 bash scripts/install.sh --uninstall --agent all           # sadece bu betiğin kurduklarını kaldırır
 ```
@@ -146,12 +138,16 @@ bash scripts/install.sh --uninstall --agent all           # sadece bu betiğin k
 Windows (PowerShell 5.1/7; yönetici izni gerekmez, junction kullanır):
 
 ```powershell
+git clone https://github.com/codehepta/net10-skills.git $HOME\src\net10-skills
+cd $HOME\src\net10-skills
 pwsh scripts/install.ps1 -Agent all -Domain core,web,data
 pwsh scripts/install.ps1 -Uninstall
 ```
 
 - Symlink/junction modunda güncelleme sadece `git pull`'dur.
 - Betik, sizin kendi oluşturduğunuz aynı isimli bir skill klasörünün üzerine yazmaz (`--force` hariç).
+- Betikle kurulumda Microsoft Learn MCP'yi ayrıca ekleyin:
+  `claude mcp add --transport http microsoft-learn https://learn.microsoft.com/api/mcp`.
 
 ### Yol C — Bir depoya gömme (ekip `git pull` ile alır)
 
@@ -216,19 +212,12 @@ python3 scripts/sync.py --bump         # tüm kaynakları son commit'e taşı, y
 - Ekip .NET 11'e geçtiğinde: `net10-next` dalını açın, `migrate-dotnet10-to-dotnet11` ile yükseltin; makalenin
   .NET 11 skill'leri (`csharp-15-unions`, `csharp-15-features`, `aspnetcore-11`, `efcore-11`) makalenin sonundan indirilebilir.
 
-### Kendi deposuna taşıma (önerilen)
+### Sürüm yayınlama
 
-```bash
-cd ~/src/SafeVault
-git subtree split --prefix=net10-skills -b net10-skills-only
-# GitHub'da boş codehepta/net10-skills deposunu oluşturun, sonra:
-git push https://github.com/codehepta/net10-skills.git net10-skills-only:main
-```
-Sonra her makinede: `claude plugin marketplace add codehepta/net10-skills`. Copilot CLI (`/plugin marketplace add`),
-VS Code (`chat.plugins.marketplaces`), Cursor ve Codex (`codex plugin marketplace add`) manifestleri de hazır;
-`.github/workflows/verify.yml` o depoda CI olarak çalışır.
+1. `tree.json` → `version` değerini artırın (`sync.py --bump` bunu kendisi yapar), `python3 scripts/sync.py --manifests`.
+2. `validate.py`, `sync.py --check` ve `verify-examples.sh` geçsin (CI aynı adımları çalıştırır: `.github/workflows/verify.yml`).
+3. Commit + `git tag v<sürüm>` + push. Makineler `claude plugin marketplace update net10-skills` ile alır.
 
----
 
 ## Bilinen sınırlamalar ve upstream uyarıları
 
@@ -238,8 +227,7 @@ VS Code (`chat.plugins.marketplaces`), Cursor ve Codex (`codex plugin marketplac
   `snapshot-testing` `Verify.Xunit` diyor (xUnit v3 için `Verify.XunitV3`); `efcore-patterns` testlerde InMemory
   sağlayıcıyı öneriyor (SQLite in-memory veya Testcontainers tercih edin).
 - `code-testing` geniş istekleri `test-engineer` ajanına devrediyor; o ajan bu ağaçta yok, iş satır içinde yapılır.
-- C# LSP ve Microsoft Learn MCP yalnızca eklenti (Yol A) kurulumunda gelir; betikle kurulumda MCP'yi kendiniz
-  ekleyin: `claude mcp add --transport http microsoft-learn https://learn.microsoft.com/api/mcp`.
+- C# LSP ve Microsoft Learn MCP yalnızca eklenti (Yol A) kurulumunda gelir.
 - Microsoft'un `csharp-expert` skill'i bilerek dışarıda: kullanıcıya Microsoft marketplace eklentilerini kurdurmaya
   çalışan bir yönlendirici; bu ağaçla çakışır.
 - `install.ps1` PowerShell 7.6 ile Linux'ta test edildi (symlink yolu); Windows junction yolu gerçek Windows'ta denenmedi.

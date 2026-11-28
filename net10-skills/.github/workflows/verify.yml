@@ -1,5 +1,4 @@
-# Runs when net10-skills lives at the root of its own repository (see README, "Kendi deposuna taşıma").
-# While the tree sits inside another repository, run the same commands locally.
+# CI for the net10 skill tree: structure, upstream pinning, and net10.0 compile/runtime checks.
 name: verify-net10-skills
 
 on:
